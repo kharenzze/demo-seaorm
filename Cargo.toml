@@ -1,0 +1,16 @@
+[package]
+name = "demo-seaorm"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+dotenvy = "0.15.7"
+sea-orm = { version = "2.0.0-rc", features = [ "sqlx-postgres", "runtime-tokio-native-tls", "macros" , "schema-sync"] }
+tokio = { version = "1.49.0", features = ["full"] }
+
+[profile.release]
+opt-level = 3         # Maximize optimizations
+lto = true           # Enable Link Time Optimization
+codegen-units = 1    # Allow global optimizations
+panic = 'abort'      # Remove stack unwinding
+strip = true         # Strip symbols
